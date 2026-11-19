@@ -46,7 +46,7 @@ pub fn check_version_control<P: AsRef<Path>>(path: P, opts: &CheckOptions) -> VC
         repo_opts.include_ignored(false);
         repo_opts.include_untracked(true);
         for status in repo.statuses(Some(&mut repo_opts))?.iter() {
-            if let Some(path) = status.path() {
+            if let Ok(path) = status.path() {
                 match status.status() {
                     git2::Status::CURRENT => (),
                     git2::Status::INDEX_NEW
